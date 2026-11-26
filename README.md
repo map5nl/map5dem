@@ -107,17 +107,17 @@ Build: `./build-docker.sh`,
 
 ### Scripts
 
-These execute using the Docker Image.
+These execute using the Docker Image. (We will provide a hosted Docker Image on DockerHUb/GHCR later).
 
-* dem-process.sh - generic command to process a source via its 'Justfile'
-* dem-process-nl.sh - process all of NL (5m and 50cm) into hillshade+contours
-* dem-process-vaals.sh - process all of Vaals area (NL+BE+DE) (5m and 50cm) into hillshade+contours
-* dem-process-nlbede.sh - process ALL OF NL+BE+DE (5m and 50cm) into hillshade+contours LONG!
+* `dem-process.sh` - generic command to process a source via its 'Justfile'
+* `dem-process-nl.sh` - process all of NL (5m and 50cm) into hillshade+contours
+* `dem-process-vaals.sh` - process all of Vaals area (NL+BE+DE) (5m and 50cm) into hillshade+contours
+* `dem-process-nlbede.sh` - process ALL OF NL+BE+DE (5m and 50cm) into hillshade+contours LONG!
 
 You may run any command using the GDAL Docker Image. 
 
-* `./run-docker.sh gdalinfo /data/dem/output/nlvaals/5m/hillshade.tif
-* `./run-docker.sh /bin/bash # interactive shell in Docker Container`
+* `./run-docker.sh gdalinfo /data/dem/output/nlvaals/5m/hillshade.tif`
+* `./run-docker.sh /bin/bash` - interactive shell in Docker Container
 
 ## Links
 
