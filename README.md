@@ -1,52 +1,61 @@
 # map5dem - hillshade and contours raster DEMs
 
-This repo contains all scripts to download and create DEM products
-from raw DTM GeoTIFF data. 
+This repo provides components to download and create DEM products (hillsahde, contour-lines) from raw DTM GeoTIFF data. 
 
 For now geared at Dutch Height DEM terrain data plus neighbor-countries (BE, DE).
-But the toolset is meant to be generric for any DTM data worldwide.
+But the toolset (processing) and the extensible `catalog` is meant to be generic for any DTM data worldwide.
 
-In broad lines the processing is as follows:
+Summarizing, processing is as follows:
 
-* downloading DTM GeoTIFF files
-* preparing the GeoTIFF, possibly fill holes, compressing files and more
+* download DTM GeoTIFF files
+* prepare "clean" GeoTIFFs: fill holes, fix projections, compress and more...
 * create hillshade (Dutch 'schaduwkaart') GeoTIFFs
 * create contour lines ('hoogtelijnen') vector (SQL) data
 
+So the end-products are hillshade maps as (raster) GeoTIFF files and contour lines as vector files.
 Note that Vector elevation tiles (`terrarium` RGB-encoded) are prepared via the external [Mapterhorn](https://mapterhorn.com/) project.
 
 ## Inspiration
 
-`map5dem` is meant to generate raster-hillshade.
+Lots of inspiration for the internal design came from the [Mapterhorn](https://mapterhorn.com/) project. 
+That project serves a similar purpose, but for DEM "elevation" Vector tiles in `terrarium` RGB encoded format. 
+These tiles are to be used in Vector Tiling apps like made with MapLibre.
+We work closely together with Mapterhorn, for example contributing to Mapterhorn for the latest AHN 50cm: https://github.com/mapterhorn/mapterhorn/pull/287.
+As for source data download/cleanup like filling holes we share common goals and designs.
 
-Lots of inspiration came from the [Mapterhorn](https://mapterhorn.com/) project which serves a similar purpose, but
-for DEM tiles in `terrarium` RGB encoded tiles, to be used in Vector Tiling apps like MapLibre.
-We also have contributed to Mapterhorn for the latest AHN 50cm: https://github.com/mapterhorn/mapterhorn/pull/287.
-
-It was considered to add raster-hillshade to Mapterhorn, but as the raster end-products tend to be
-very specific, it was considered better to develop a separate repo for now. 
+Possibly in the future this repo may become part of Mapterhorn, like a sub-project/repo ("Rasterhorn"?)
 
 ## Catalog
 
 The `catalog` dir contains entities, "Sources", with their DTM file-sources and processing steps.
 
-See `catalog/<area-name>/<resolution>`. A Source is mostly a country and area and a resolution.
-Each has a `Justfile` which lists the process-steps needed. Some Sources are input
-for other Sources, mainly for resampling resolutions. 
+See `catalog/<area-name>/<resolution>`. A Source is mostly a country+area+resolution.
+For example: `catalog/nlvaals/5m`.
+Each has a `Justfile` which lists the process-steps needed. 
+For example [catalog/nlvaals/5m/Justfile](catalog/nlvaals/5m/Justfile).
 
-## Processing Sources
+Some Sources serve as input for other Sources, mainly for resampling resolutions and combining areas. 
 
-Under `process/` are the processing tools as Python files. Many will call on GDAL for processing like hillshade and reprojection, "warping".
+## Processing
+
+Under `process/` are the processing tools, mainly as Python files. 
+Many will call on GDAL commands for processing like hillshade and reprojection, "warping".
 Most `.py` files have a `main()` entry. They are called in order determined by each Justfile from a Source.
 The main command to start a process-chain/pipeline is
+
+We use Python scripts, i.s.o. of direct GDAL commands in Shell/Bash scripts, for more detailed control like error-checking and in particular for multiprocessing.
+
+Examples:
 
 ```bash 
   just -f catalog/${AREA}/${RESOLUTION}/Justfile
   
-  # e.g.
+  # example
   just -f catalog/nlmuiden/05m/Justfile
-  
 ```
+
+`Just`, what's in a name? ;-), is mainly a sort of `Make`. `Justfiles` as used here provide a 
+sequence of `python` script-commands.
 
 ## Specifics for Greater NL
 
@@ -107,7 +116,7 @@ These execute using the Docker Image.
 
 You may run any command using the GDAL Docker Image. 
 
-* `./run-docker.sh gdalinfo /data/output/nl/5m/hillshade.tif`
+* `./run-docker.sh gdalinfo /data/dem/output/nlvaals/5m/hillshade.tif
 * `./run-docker.sh /bin/bash # interactive shell in Docker Container`
 
 ## Links
