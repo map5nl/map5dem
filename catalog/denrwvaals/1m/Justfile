@@ -1,0 +1,9 @@
+# Processing steps for this Source.
+# Loose files: 91M
+[no-cd]
+default:
+    python download.py denrwvaals-1m
+    python rename.py denrwvaals-1m
+    python normalize.py denrwvaals-1m
+    python warp.py denrwvaals-1m denrwvaals-1m EPSG:25832 EPSG:28992 0.5
+    python create_vrt.py denrwvaals-1m

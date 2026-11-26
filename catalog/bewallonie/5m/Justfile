@@ -1,0 +1,9 @@
+# Processing steps for this Source.
+# file: 38MB
+# Point (6.09310028861941877 50.81127792055185921)
+# RELIEF_WALLONIE_MNT_50CM_2021_2022_tile_442368_0.tif
+[no-cd]
+default:
+    python warp.py bewallonie-05m bewallonie-5m EPSG:28992 EPSG:28992 5
+    python create_vrt.py bewallonie-5m
+    python hillshade.py bewallonie-5m

@@ -1,0 +1,11 @@
+{
+    "name": "Digitales Geländemodell 1m (DGM1)",
+    "website": "https://ni-lgln-opengeodata.hub.arcgis.com/pages/digitales-gel-ndemodell-dgm1",
+    "download": "https://dgm.stac.lgln.niedersachsen.de/collections/dgm1/items",
+    "license": "CC BY 4.0",
+    "producer": "Landesamtes für Geoinformation und Landesvermessung Niedersachsen (LGLN)",
+    "producer_short": "LGLN",
+    "crs": "EPSG:25832",
+    "resolution": 1.0,
+    "access_year": 2026
+}

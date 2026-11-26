@@ -1,0 +1,10 @@
+# Processing steps for this Source.
+[no-cd]
+default:
+    python download.py nlmuiden-05m
+    python rename.py nlmuiden-05m
+    python set_crs.py nlmuiden-05m EPSG:28992
+    python fill_nodata.py nlmuiden-05m
+    python normalize.py nlmuiden-05m
+    python create_vrt.py nlmuiden-05m
+    python hillshade.py nlmuiden-05m

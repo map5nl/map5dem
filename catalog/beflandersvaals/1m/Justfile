@@ -1,0 +1,12 @@
+# Processing steps for this Source.
+# Size: 255MB
+# Voeren: Point (5.89834665242181622 50.72757650921766981)
+# DHMVIIDTMRAS1m_k42.tif DHMVIIDTMRAS1m_k43.tif DHMVIIDTMRAS1m_k35.tif
+[no-cd]
+default:
+    python download.py beflandersvaals-1m
+    python rename.py beflandersvaals-1m
+    python set_crs.py beflandersvaals-1m EPSG:31370
+    python normalize.py beflandersvaals-1m
+    python warp.py beflandersvaals-1m beflandersvaals-1m EPSG:31370 EPSG:28992 1
+    python create_vrt.py beflandersvaals-1m

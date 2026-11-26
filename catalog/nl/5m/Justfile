@@ -1,0 +1,13 @@
+# Processing steps for this Source.
+[no-cd]
+default:
+    python getfilelist.py nl-5m
+    python download.py nl-5m
+    python rename.py nl-5m
+    python set_crs.py nl-5m EPSG:28992
+    python fill_nodata.py nl-5m
+    python normalize.py nl-5m EPSG:28992
+    python create_vrt.py nl-5m
+    python hillshade.py nl-5m
+    python merge_tiffs.py input/nl-5m.vrt output/nl/5m/dem.tif
+    python contours.py nl-5m

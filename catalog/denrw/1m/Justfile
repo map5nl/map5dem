@@ -1,0 +1,12 @@
+# Processing steps for this Source.
+# zipfile: 40GB
+# https://www.geoportal.nrw/?activetab=map#/datasets/iso/4c8955f8-7c72-498e-bb3a-55b1680a4ec6
+[no-cd]
+default:
+    # python download.py denrw-1m
+    # python extract_tar.py denrw-1m
+    python rename.py denrw-1m
+    python expel.py EPSG:28992 -20000,250000,300000,650000 denrw-1m EPSG:25832
+    python normalize.py denrw-1m
+    python warp.py denrw-1m denrw-1m EPSG:25832 EPSG:28992 1
+    python create_vrt.py denrw-1m

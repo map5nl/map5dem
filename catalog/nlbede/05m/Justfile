@@ -1,0 +1,4 @@
+# Processing steps for this Source.
+[no-cd]
+default:
+    python merge_hillshades.py output/denrw/05m/hillshade.tif output/deniedersachsen/05m/hillshade.tif output/beflanders/05m/hillshade.tif output/bewallonie/05m/hillshade.tif output/nl/05m/hillshade.tif output/nlbede/05m/hillshade.tif

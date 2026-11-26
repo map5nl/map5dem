@@ -1,0 +1,11 @@
+# Processing steps for this Source.
+[no-cd]
+default:
+    python getfilelist.py nl-05m
+    python download.py nl-05m
+    python rename.py nl-05m
+    python set_crs.py nl-05m EPSG:28992
+    python fill_nodata.py nl-05m
+    python normalize.py nl-05m EPSG:28992
+    python create_vrt.py nl-05m
+    python hillshade.py nl-05m

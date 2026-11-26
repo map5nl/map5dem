@@ -1,0 +1,7 @@
+# Processing steps for this Source.
+# Loose files: 6M
+[no-cd]
+default:
+    python warp.py denrwvaals-1m denrwvaals-5m EPSG:28992 EPSG:28992 5
+    python create_vrt.py denrwvaals-5m
+    python hillshade.py denrwvaals-5m

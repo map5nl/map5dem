@@ -1,0 +1,14 @@
+# Processing steps for this Source.
+# Tarfile: 49.4GB
+[no-cd]
+default:
+    # check: https://dgm.stac.lgln.niedersachsen.de/collections/dgm1/items (DTM) WEL
+    # https://dom.stac.lgln.niedersachsen.de/api.html (DSM) NIET
+    # e.g. https://dgm1.s3.eu-de.cloud-object-storage.appdomain.cloud/L2503/Vollkacheln/dgm1_32_597_5909_1_ni_2025.tif
+    # python getfilelist.py deniedersachsen-1m
+    python download.py deniedersachsen-1m
+    # python extract_tar.py deniedersachsen-1m
+    python expel.py EPSG:28992 -20000,250000,300000,650000 deniedersachsen-1m EPSG:25832
+    python normalize.py deniedersachsen-1m
+    python warp.py deniedersachsen-1m deniedersachsen-1m EPSG:25832 EPSG:28992 1
+    python create_vrt.py deniedersachsen-1m

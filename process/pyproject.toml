@@ -1,0 +1,41 @@
+[project]
+name = "map5dem"
+version = "0.1.0"
+description = "DEM processing for map5topo"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pyproj>=3.7.2",
+    "requests>=2.32.4"
+]
+
+[project.urls]
+Homepage = "https://map5topo.nl"
+Documentation = "https://github.com/map5nl/map5topo/blob/main/tools/dem/README.md"
+Repository = "https://github.com/map5nl/map5topo"
+
+[build-system]
+requires = ["setuptools", "pip", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+exclude = ["sources", "etc"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
+
+# Packages sourced from conda-forge under pixi.
+# The same names in [project.dependencies] are the PyPI
+# fallback for non-pixi installs.
+[tool.pixi.dependencies]
+gdal = ">=3.13"
+just = ">=1.58.0,<2"
+jq = ">=1.8.2,<2"
+pyproj = ">=3.7.2"
+
+[tool.pixi.pypi-dependencies]
+map5dem = { path = ".", editable = true }
+
+[tool.pixi.tasks]

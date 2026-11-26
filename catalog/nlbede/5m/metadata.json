@@ -1,0 +1,11 @@
+{
+    "name": "Actueel Hoogtebestand Nederland, AHN5 + AHN6 5m",
+    "website": "https://www.ahn.nl/dataroom",
+    "license": "CC BY 4.0",
+    "producer": "AHN.nl",
+    "producer_short": "AHN.nl",
+    "crs": "EPSG:28992",
+    "bbox":"-20000.0,275000.0,300000.0,650000.0",
+    "resolution": 5.0,
+    "access_year": 2026
+}

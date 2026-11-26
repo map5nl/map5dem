@@ -1,0 +1,14 @@
+# Processing steps for this Source.
+# wkt_geom	filename	left	bottom	x	y	width	height
+# Voeren: Point (5.89834665242181622 50.72757650921766981)
+# DHMVIIDTMRAS1m_k42.tif DHMVIIDTMRAS1m_k43.tif DHMVIIDTMRAS1m_k35.tif
+[no-cd]
+default:
+    # python download.py beflanders-1m
+    python extract_tar.py beflanders-1m
+    python rename.py beflanders-1m
+    python set_crs.py beflanders-1m EPSG:31370
+    python expel.py EPSG:28992 -20000,250000,300000,650000 beflanders-1m EPSG:31370
+    python normalize.py beflanders-1m
+    python warp.py beflanders-1m beflanders-1m EPSG:31370 EPSG:28992 1
+    python create_vrt.py beflanders-1m

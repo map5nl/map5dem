@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://geoservices.wallonie.be/inspire/atom/atom.xsl"?>
+<feed xmlns:opensearchextensions="http://example.com/opensearchextensions/1.0/"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:gml="http://www.opengis.net/gml"
+      xmlns:inspire_dls="http://inspire.ec.europa.eu/schemas/inspire_dls/1.0"
+      xmlns:georss="http://www.georss.org/georss" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns="http://www.w3.org/2005/Atom"
+      xsi:schemaLocation="http://www.w3.org/2005/Atom http://geoservices.wallonie.be/inspire/atom/xsd/atom.xsd http://inspire.ec.europa.eu/schemas/inspire_dls/1.0 http://inspire.ec.europa.eu/schemas/inspire_dls/1.0/inspire_dls.xsd http://www.georss.org/georss http://geoservices.wallonie.be/inspire/atom/xsd/georss.xsd"
+      xml:lang="fr">
+    <!--
+    TITRE: Template SPW conforme aux exigences INSPIRE relatives au service de téléchargement INSPIRE.
+    NOTES: Veuillez prendre connaissance du Guide technique (TG) http://inspire.ec.europa.eu/documents/technical-guidance-implementation-inspire-download-services
+    SOURCE: Service public de Wallonie - Secrétariat Général - Département de la Géomatique - Direction de l'Intégration des Géodonnées
+    CONTACT helpdesk.carto@spw.wallonie.be
+    VERSION: 2017-05-04 - Création
+             2018-02-28 - MaJ
+    -->
+    <!-- titre du flux (required)-->
+    <title>Service de téléchargement de Relief de la Wallonie - Modèle Numérique de Terrain (MNT) 2021-2022</title>
+    <!-- sous-titre du flux -->
+    <subtitle>Ce service de téléchargement ATOM Feed donne accès Relief de la Wallonie - Modèle Numérique de Terrain
+        (MNT) 2021-2022
+    </subtitle>
+    <!-- lien vers la métadonnée ISO 19139 de ce service ATOM (required)-->
+    <link rel="describedby" type="application/xml"
+          href="http://metawal.wallonie.be/geonetwork/inspire/fre/csw?REQUEST=GetRecordById&amp;SERVICE=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;outputSchema=http://www.isotc211.org/2005/gmd&amp;id=a004e570-99d6-4fe5-b83d-49b774409278"
+          hreflang="fr"/>
+    <!-- lien vers le flux lui-même, chemin local (absolut ou relatif), pas d'URLS distant (required)-->
+    <link type="application/atom+xml" rel="self" title=""
+          href="https://geoservices.wallonie.be/geotraitement/spwdatadownload/results/a004e570-99d6-4fe5-b83d-49b774409278/atom_service.xml"
+          hreflang="fr"/>
+    <!-- lien vers le flux lui-même dans une autre langue (recommended in TG Recommendation 2)-->
+    <!-- lien avec le fichier de definition Open Search (required) -->
+    <link rel="search" type="application/opensearchdescription+xml" title="Open Search Description"
+          href="https://geoservices.wallonie.be/geotraitement/spwdatadownload/results/a004e570-99d6-4fe5-b83d-49b774409278/atom_opensearch.xml"
+          hreflang="fr"/>
+    <!-- lien vers une autre représentation du flux en HTML (recommended) -->
+    <link type="text/html" rel="alternate" title=" - Page web"
+          href="https://geoservices.wallonie.be/geotraitement/spwdatadownload/results/a004e570-99d6-4fe5-b83d-49b774409278/atom_service.xml"
+          hreflang="fr"/>
+    <!-- identifiant HTTP-URI self (required) -->
+    <id>https://geodata.wallonie.be/id/a004e570-99d6-4fe5-b83d-49b774409278/atom_service.xml</id>
+    <!-- Conditions d'accès, droits (required) -->
+    <rights>Source : Service public de Wallonie (SPW)  - Relief de la Wallonie - Modèle Numérique de Terrain (MNT)
+        2021-2022 (2024-01-23) http://geodata.wallonie.be/id/a004e570-99d6-4fe5-b83d-49b774409278Pas de limitation
+        d'accès public à cette donnée.
+        http://inspire.ec.europa.eu/metadata-codelist/LimitationsOnPublicAccess/noLimitationsLicence CC-BY 4.0 :
+        L’utilisateur peut utiliser et modifier les données pour en dériver une œuvre. Il peut publier les données et
+        l’œuvre dérivée à condition de citer les sources.
+        https://creativecommons.org/licenses/by/4.0/
+    </rights>
+    <!-- date/time de mise à jour du flux (required) -->
+    <updated>2025-06-25T11:44:06.432209+02:00</updated>
+    <!-- Auteur/contact du service de téléchargement Atom-feed (required)-->
+    <author>
+        <name>SPW - Secrétariat général - SPW Digital - Département Données transversales - Gestion et valorisation de
+            la donnée
+        </name>
+        <email>helpdesk.carto@spw.wallonie.be</email>
+    </author>
+    <!-- Une entrée par jeu de données prédéfini - DatasetFeed (required) -->
+    <entry>
+        <!--Spatial Data Set Unique Resource Identifier for this dataset (required) -->
+        <!-- spatial_dataset_identifier_code and spatial_dataset_identifier_namespace elements together define the uri code -->
+        <inspire_dls:spatial_dataset_identifier_code>a004e570-99d6-4fe5-b83d-49b774409278
+        </inspire_dls:spatial_dataset_identifier_code>
+        <inspire_dls:spatial_dataset_identifier_namespace>https://geodata.wallonie.be/id/
+        </inspire_dls:spatial_dataset_identifier_namespace>
+        <!-- CRSs dans lesquels le jeu de données est disponible (required) RECUP CRS-->
+        <category term="http://www.opengis.net/def/crs/EPSG/0/3812"
+                  label="Belge 2008 / Belgian Lambert 08 (EPSG:3812)"/>
+        <!-- Auteur/contact du jeu de données (required) -->
+        <author>
+            <name>Production géomatique et traitement de données (SPW - Secrétariat général - SPW Digital - Département
+                Données transversales - Production géomatique et traitement de données)
+            </name>
+            <email>lidar@spw.wallonie.be</email>
+        </author>
+        <!-- identifiant du jeu de données prédéfinis (required) -->
+        <id>https://geodata.wallonie.be/id/a004e570-99d6-4fe5-b83d-49b774409278</id>
+        <!-- lien vers la métadonnée ISO 19139 du jeu de données prédéfinis (required) metawal retour xml-->
+        <link rel="describedby" type="application/xml"
+              href="http://metawal.wallonie.be/geonetwork/inspire/fre/csw?REQUEST=GetRecordById&amp;SERVICE=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;outputSchema=http://www.isotc211.org/2005/gmd&amp;id=a004e570-99d6-4fe5-b83d-49b774409278"
+              hreflang="fr"/>
+        <!-- pre-defined dataset link to subfeed-->
+        <!-- Rque: INSPIRE Spatial Object Types contained in the pre-defined dataset are specified in the dataset subfeed-->
+        <link type="text/html" rel="alternate"
+              title="Relief de la Wallonie - Modèle Numérique de Terrain (MNT) 2021-2022"
+              href="https://geoservices.wallonie.be/geotraitement/spwdatadownload/results/a004e570-99d6-4fe5-b83d-49b774409278/atom_dataset.xml"
+              hreflang="fr"/>
+        <link type="application/atom+xml" rel="alternate"
+              title="Relief de la Wallonie - Modèle Numérique de Terrain (MNT) 2021-2022"
+              href="https://geoservices.wallonie.be/geotraitement/spwdatadownload/results/a004e570-99d6-4fe5-b83d-49b774409278/atom_dataset.xml"
+              hreflang="fr"/>
+        <!-- pre-defined dataset link to subfeed dans une autre langue (optional)-->
+        <!-- lien vers les getcapabilities du service de téléchargement WFS - Seulement nécessaire si implementation hybride de services de téléchargement (optional)) -->
+        <!-- Droits spécifiques au jeu de données prédéfini - Si différent des droits du service feed (optionnal)-->
+        <rights>Source : Service public de Wallonie (SPW)  - Relief de la Wallonie - Modèle Numérique de Terrain (MNT)
+            2021-2022 (2024-01-23) http://geodata.wallonie.be/id/a004e570-99d6-4fe5-b83d-49b774409278Pas de limitation
+            d'accès public à cette donnée.
+            http://inspire.ec.europa.eu/metadata-codelist/LimitationsOnPublicAccess/noLimitationsLicence CC-BY 4.0 :
+            L’utilisateur peut utiliser et modifier les données pour en dériver une œuvre. Il peut publier les données
+            et l’œuvre dérivée à condition de citer les sources.
+            https://creativecommons.org/licenses/by/4.0/
+        </rights>
+        <!-- human readable summary of the pre-defined dataset (required) -->
+        <summary type="html">Modèle Numérique de Terrain (MNT) de la Wallonie d'une résolution de 0,5m issu
+            d'acquisitions Lidar effectuées en 2021 et 2022.
+
+            Un Modèle Numérique de Terrain (MNT) est une représentation de l'altitude du sol d'une zone déterminée et
+            exclut tous les éléments situés à la surface du sol (bâtiments, ponts, végétation, véhicules, etc.). Cette
+            donnée raster fournit une information sur l'altitude du sol (Z) en tout point du territoire wallon. Il
+            s'agit d'une couverture brute, non lissée.
+
+            L'acquisition de la donnée a été réalisée avec la technologie Lidar.
+
+            Certaines parties très réduites du territoire (notamment les plans d'eau) n'ont pu faire l'objet d'une
+            acquisition de données par la méthode Lidar. Néanmoins, pour fournir une information sur l'altimétrie (Z)
+            dans ces zones, une interpolation a été réalisée afin de garantir une continuité sur toute la Wallonie.
+
+            Le système de coordonnées de la donnée est le Lambert Belge 08 (EPSG:3812). La référence altimétrique est le
+            Deuxième Nivellement Général (EPSG:5710). La précision planimétrique est identique à la résolution du MNS
+            (0,5 m), et la précision altimétrique est de l'ordre de 0,12 m en absolu sur l'ensemble du territoire.
+
+
+            Malgré un contrôle qualité minutieux, il est possible que certaines zones au sein de ces données contiennent
+            certaines imperfections et restent à adapter. N'hésitez pas à contacter le gestionnaire de la donnée
+            (lidar@spw.wallonie.be) afin de remonter vos observations, qui seront prises en compte dans des mises à jour
+            ou versions futures.
+        </summary>
+        <!-- Titre du jeu de données prédéfinis (required)-->
+        <title>Relief de la Wallonie - Modèle Numérique de Terrain (MNT) 2021-2022</title>
+        <!-- date/time Date de mise à jour du jeu de données (required)-->
+        <updated>2025-06-25T11:44:06.432209+02:00</updated>
+        <!-- Polygone qui precise l’emprise du jeu de données -  Attention en lat/lon (Optionnel) METAWAL (ferme) -->
+        <georss:polygon>2.75 49.45 6.5 49.45 6.5 50.85 2.75 50.85 2.75 49.45</georss:polygon>
+    </entry>
+</feed>

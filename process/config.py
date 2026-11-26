@@ -1,0 +1,33 @@
+# Generic TILED
+TIFF_TILED_ARGS = '-co TILED=YES -co BLOCKXSIZE=512 -co BLOCKYSIZE=512'
+TIFF_ARGS = '-of GTiff -co SPARSE_OK=YES -co BIGTIFF=YES'
+
+# New GDAL CLI format
+TIFF_TILED_ARGS_CLI = TIFF_TILED_ARGS.replace('-co', '--co')
+TIFF_ARGS_CLI = TIFF_ARGS.replace('-co', '--co')
+TIFF_ARGS_CLI = TIFF_ARGS_CLI.replace('-of', '--of')
+
+NO_DATA_VALUE = '-9999'
+NO_DATA_ARGS = f'-a_nodata {NO_DATA_VALUE}'
+
+# Compression
+LERC_COMPRESS_ARGS = f'-co COMPRESS=LERC -co MAX_Z_ERROR=0.001'
+JPEG_COMPRESS_ARGS = f'-co COMPRESS=JPEG -co JPEG_QUALITY=95'
+# New GDAL CLI format
+LERC_COMPRESS_ARGS_CLI = LERC_COMPRESS_ARGS.replace('-co', '--co')
+JPEG_COMPRESS_ARGS_CLI = JPEG_COMPRESS_ARGS.replace('-co', '--co')
+
+# Hillshade with GDAL dem
+HILLSHADE_Z = f'2'
+HILLSHADE_SCALE = f'1'
+HILLSHADE_BAND_ARG = '-b 1'
+HILLSHADE_ARGS = f'{HILLSHADE_BAND_ARG} -multidirectional -compute_edges -z {HILLSHADE_Z} -s {HILLSHADE_SCALE}'
+GDALDEM_ARGS = f'{TIFF_ARGS} {HILLSHADE_ARGS} {LERC_COMPRESS_ARGS} {TIFF_TILED_ARGS} '
+
+# Adding Overviews to GDAL Hillshade GeoTIFF
+GDALADDO_ARGS = f'-r gauss --config COMPRESS_OVERVIEW JPEG --config JPEG_QUALITY_OVERVIEW 90 --config INTERLEAVE_OVERVIEW PIXEL --config BIGTIFF_OVERVIEW IF_NEEDED'
+GDAL_ADDO_LEVELS = '2 4 8 16 32'
+
+# Need this to enforce 7 param reproject outside EPSG:28992 validity area, e.g.in Belgium.
+RD_PROJ_STR = '+proj=sterea +lat_0=52.15616055555555 +lon_0=5.38763888888889 +k=0.9999079 +x_0=155000 +y_0=463000 +ellps=bessel +towgs84=565.417,50.3319,465.552,-0.398957,0.343988,-1.8774,4.0725 +units=m +no_defs'
+RD_PROJ_STR_AS_PARM = f'"{RD_PROJ_STR}" '

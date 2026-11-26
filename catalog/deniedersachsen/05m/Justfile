@@ -1,0 +1,7 @@
+# Processing steps for this Source.
+#
+[no-cd]
+default:
+    python warp.py deniedersachsen-1m deniedersachsen-05m EPSG:28992 EPSG:28992 0.5
+    python create_vrt.py deniedersachsen-05m
+    python hillshade.py deniedersachsen-05m

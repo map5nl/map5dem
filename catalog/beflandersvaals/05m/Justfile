@@ -1,0 +1,7 @@
+# Processing steps for this Source.
+# Size:
+[no-cd]
+default:
+    python warp.py beflandersvaals-1m beflandersvaals-05m EPSG:28992 EPSG:28992 0.5
+    python create_vrt.py beflandersvaals-05m
+    python hillshade.py beflandersvaals-05m

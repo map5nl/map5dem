@@ -1,0 +1,16 @@
+# Processing steps for this Source.
+# Tarfile: 67.8GB
+# https://geoportail.wallonie.be/catalogue/a004e570-99d6-4fe5-b83d-49b774409278.html#Telechargement
+# https://geoservices.wallonie.be/geotraitement/spwdatadownload/results/a004e570-99d6-4fe5-b83d-49b774409278/RELIEF_WALLONIE_MNT_50CM_2021_2022_GEOTIFF_3812.zip
+# gdal_retile.py -ps 50000 50000  -s_srs EPSG:3812 -co BIGTIFF=YES -co TILED=YES -co COMPRESS=LERC -co MAX_Z_ERROR=0.001 -targetDir /work/tiles/ /work/RELIEF_WALLONIE_MNT_50CM_2021_2022.tif
+[no-cd]
+default:
+    # python download.py bewallonie-05m
+    python extract_tar.py bewallonie-05m
+    python rename.py bewallonie-05m
+    python set_crs.py bewallonie-05m EPSG:3812
+    python expel.py EPSG:28992 -20000,250000,300000,650000 bewallonie-05m EPSG:3812
+    python normalize.py bewallonie-05m
+    python warp.py bewallonie-05m bewallonie-05m EPSG:3812 EPSG:28992 0.5
+    python create_vrt.py bewallonie-05m
+    python hillshade.py bewallonie-05m

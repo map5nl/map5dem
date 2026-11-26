@@ -1,0 +1,18 @@
+# Logs
+logs
+*.log
+
+data/dem/input/*
+data/dem/output/*
+
+.zip
+.ZIP
+.tif
+.TIF
+.gpkg
+*.tif
+*.TIF
+
+.pixi
+map5dem.egg-info
+store-upload.sh

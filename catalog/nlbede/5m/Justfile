@@ -1,0 +1,13 @@
+# Processing steps for this Source.
+[no-cd]
+default:
+    # Combine the hillshades
+    python merge_hillshades.py output/denrw/5m/hillshade.tif output/deniedersachsen/5m/hillshade.tif output/beflanders/5m/hillshade.tif output/bewallonie/5m/hillshade.tif output/nl/5m/hillshade.tif output/nlbede/5m/hillshade.tif
+    # Prepare merged and reprojected tiffs for contour-lines generation
+    python merge_tiffs.py input/beflanders-5m.vrt input/nlbede/5m/beflanders.tif
+    python merge_tiffs.py input/denrw-5m.vrt input/nlbede/5m/denrw.tif
+    python merge_tiffs.py input/deniedersachsen-5m.vrt input/nlbede/5m/deniedersachsen.tif
+    python merge_tiffs.py input/bewallonie-5m.vrt input/nlbede/5m/bewallonie.tif
+    python merge_tiffs.py input/nl-5m.vrt input/nlbede/5m/nl.tif
+    python merge_tiffs.py input/nlbede/5m/beflanders.tif input/nlbede/5m/deniedersachsen.tif input/nlbede/5m/denrw.tif input/nlbede/5m/bewallonie.tif input/nlbede/5m/nl.tif output/nlbede/5m/dem.tif
+    python contours.py nlbede-5m
