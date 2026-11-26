@@ -1,6 +1,6 @@
 # map5dem - hillshade and contours raster DEMs
 
-This repo provides components to download and create DEM products (hillsahde, contour-lines) from raw DTM GeoTIFF data. 
+This repo provides components to download and create DEM products (hillshade, contour-lines) from raw DTM GeoTIFF data. 
 
 For now geared at Dutch Height DEM terrain data plus neighbor-countries (BE, DE).
 But the toolset (processing) and the extensible `catalog` is meant to be generic for any DTM data worldwide.
