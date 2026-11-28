@@ -1,40 +1,25 @@
+import re
 import sys
 import json
 import requests
 import utils
 
+# Some sources have an OGC API Features Collection endpoint to fetch the actual DEM file URLs as
+# a GeoJSON Feature Collection. In particular the "AHN" DEM set for The Netherlands, but also
+# "DGM1" for Germany Niedersachsen.
+#
+# Note that these service endpoints provide "paging", so multiple requests may be needed.
+# The actual JSON property is not standardized, so needs specification for each endpoint.
+# Each catalog source can specify a file "file_list_spec.json" containing the Collections items endpoint
+# and specific property attribute for the URLs.
+# These endpoints also support a "bbox" parameter (in EPSG:4326 ll-ur lon,lat order)
+# to only acquire URLs within that BBOX.
 
-# Specify resources needed for download URL list
-AHN5_ITEMS = 'https://api.ellipsis-drive.com/v3/ogc/features/65945b69-81df-4270-97f0-f029033154c1/collections/01170035-93d3-4a38-b04c-8e7be7a7ca78/items'
-AHN6_ITEMS = 'https://api.ellipsis-drive.com/v3/ogc/features/0820faae-5240-499b-8486-cf406433cf71/collections/ea8b0597-57fe-4978-8ad7-a53cddb3940a/items'
-DE_NIESACHS_ITEMS = 'https://dgm.stac.lgln.niedersachsen.de/collections/dgm1/items?bbox=2.923846,50.438927,7.588657,53.815566&limit=1000'
-
-# Support both AHN 5m and 50cm.
-DATASETS = {
-    'nl-05m':
-        {
-            'property': 'Maaiveldmodel (DTM) ½m',
-            'collections': [AHN5_ITEMS, AHN6_ITEMS],
-            'outfile': 'catalog/nl/05m/filelist.txt'
-        },
-    'nl-5m':
-        {
-            'property': 'Maaiveldmodel (DTM) 5m',
-            'collections': [AHN5_ITEMS, AHN6_ITEMS],
-            'outfile': 'catalog/nl/5m/filelist.txt'
-        },
-    'deniedersachsen-1m':
-        {
-            'property': 'assets/dgm1-tif/href',
-            'collections': [DE_NIESACHS_ITEMS],
-            'outfile': 'catalog/deniedersachsen/1m/filelist.txt'
-        }
-
-}
 TIFF_URLS = []
 
 
-def download_files(url, property):
+def download_files(url, file_list_spec):
+
     print(f'downloading {url}...')
     r = requests.get(url)
     if r.status_code != 200:
@@ -46,43 +31,56 @@ def download_files(url, property):
         print(f'no features - TIFF_URLS count={len(TIFF_URLS)} - ALL DONE')
         return
 
+    property = file_list_spec['property']
+    skip_url_pattern = file_list_spec.get('skip_url_pattern', None)
+    url = None
+    skipped = 0
     for feature in features:
         if '/' in property:
             attrs = property.split('/')
             if len(attrs) == 3:
-                TIFF_URLS.append(feature[attrs[0]][attrs[1]][attrs[2]])
+                url = feature[attrs[0]][attrs[1]][attrs[2]]
         else:
-            TIFF_URLS.append(feature['properties'][property])
+            url = feature['properties'][property]
 
-    print(f'TIFF_URLS count={len(TIFF_URLS)}...')
+        # Mainly AHN NL: skip older, overlapping URLs
+        if skip_url_pattern and re.search(skip_url_pattern, url):
+            skipped += 1
+            continue
+
+        TIFF_URLS.append(url)
+
+    print(f'TIFF_URLS count={len(TIFF_URLS)} skipped={skipped}...')
 
     # We may have paged responses: check the link elemments
     links = feat_collection.get('links', [])
     for link in links:
         if link.get('rel', None) == 'next':
-            download_files(link.get('href'), property)
+            download_files(link.get('href'), file_list_spec)
 
 
 def main():
-    source = ''
-    outfile = None
+    source = None
     if len(sys.argv) >= 2:
         source = sys.argv[1]
+
+    if not source:
+        utils.error_exit(f'source={source} {len(sys.argv)} args ignored - {sys.argv[0]} (nl-5m|nl-05m) e.g. getfilelist.py nl-5m [bbox]')
+
+    # Optional bbox for DEM URLs in specific area
     bbox = None
     if len(sys.argv) == 3:
         bbox = sys.argv[2]
 
-    if source not in DATASETS:
-        utils.error_exit(f'source={source} {len(sys.argv)} args ignored - {sys.argv[0]} (nl-5m|nl-05m) e.g. getfilelist.py nl-5m [bbox]')
+    file_list_spec_file = f'{utils.get_catalog_path(source)}/file_list_spec.json'
+    file_list_spec = json.load(open(file_list_spec_file))
 
-    dataset = DATASETS[source]
-    property = dataset['property']
-    urls = dataset['collections']
+    urls = file_list_spec['collections']
     for url in urls:
         print(f'TIFF_URLS count={len(TIFF_URLS)} - START: {url}')
         if bbox:
             url = f'{url}?bbox={bbox}'
-        download_files(url, property)
+        download_files(url, file_list_spec)
 
     if len(TIFF_URLS) == 0:
         utils.error_exit('NO TIFF_URLS found')

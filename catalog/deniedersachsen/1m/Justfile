@@ -5,7 +5,7 @@ default:
     # check: https://dgm.stac.lgln.niedersachsen.de/collections/dgm1/items (DTM) WEL
     # https://dom.stac.lgln.niedersachsen.de/api.html (DSM) NIET
     # e.g. https://dgm1.s3.eu-de.cloud-object-storage.appdomain.cloud/L2503/Vollkacheln/dgm1_32_597_5909_1_ni_2025.tif
-    # python getfilelist.py deniedersachsen-1m
+    # python getfilelist.py deniedersachsen-1m 2.923846,50.438927,7.588657,53.815566\&limit=1000
     python download.py deniedersachsen-1m
     # python extract_tar.py deniedersachsen-1m
     python expel.py EPSG:28992 -20000,250000,300000,650000 deniedersachsen-1m EPSG:25832
