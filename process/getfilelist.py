@@ -79,7 +79,14 @@ def main():
     for url in urls:
         print(f'TIFF_URLS count={len(TIFF_URLS)} - START: {url}')
         if bbox:
-            url = f'{url}?bbox={bbox}'
+            if '?' in url:
+                # URL may have like a ?limit= param
+                url = f'{url}&'
+            else:
+                url = f'{url}?'
+
+            url = f'{url}bbox={bbox}'
+
         download_files(url, file_list_spec)
 
     if len(TIFF_URLS) == 0:
