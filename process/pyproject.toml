@@ -1,7 +1,7 @@
 [project]
 name = "map5dem"
 version = "0.1.0"
-description = "DEM processing for map5topo"
+description = "DEM raster to hillshade and contours processing toolkit"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -11,8 +11,8 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://map5topo.nl"
-Documentation = "https://github.com/map5nl/map5topo/blob/main/tools/dem/README.md"
-Repository = "https://github.com/map5nl/map5topo"
+Documentation = "https://github.com/map5nl/map5dem/blob/main/README.md"
+Repository = "https://github.com/map5nl/map5dem"
 
 [build-system]
 requires = ["setuptools", "pip", "wheel"]
@@ -20,7 +20,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["."]
-exclude = ["sources", "etc"]
+exclude = ["etc"]
 
 [tool.pixi.workspace]
 channels = ["conda-forge"]

@@ -1,7 +1,7 @@
 FROM ghcr.io/prefix-dev/pixi:0.84.2-noble AS build
 # Inspired by https://tech.quantco.com/blog/pixi-production/
 
-# Copy entire GHC repo content to /app
+# Copy selected repo content to /app
 RUN mkdir /app
 COPY process /app/process
 COPY catalog /app/catalog
