@@ -41,13 +41,14 @@ Some Sources serve as input for other Sources, mainly for resampling resolutions
 Under `process/` are the processing tools, mainly as Python files. 
 Many will call on GDAL commands for processing like hillshade and reprojection, "warping".
 Most `.py` files have a `main()` entry. They are called in order determined by each Justfile from a Source.
-The main command to start a process-chain/pipeline is
 
-We use Python scripts, i.s.o. of direct GDAL commands in Shell/Bash scripts, for more detailed control like error-checking and in particular for multiprocessing.
+Python scripts are used i.s.o. of direct GDAL commands in Shell/Bash scripts. 
+This allows for more detailed control like error-checking/handling and in particular for multiprocessing.
 
 Examples:
 
 ```bash 
+  # main command to start a process-chain/pipeline
   just -f catalog/${AREA}/${RESOLUTION}/Justfile
   
   # example
@@ -81,6 +82,8 @@ See the [pyproject.toml](process/pyproject.toml) file. Steps:
 * `cd process` and do:  `pixi install -e default`.
 * `pixi shell`
 
+NB the easiest is to use Docker with the [map5/map5dem Image](https://hub.docker.com/repository/docker/map5/map5dem/general), see below.
+
 ### Execution
 
 Standard execution is: `./process.sh <catalog source entry> <catalog source entry>...`
@@ -101,20 +104,22 @@ But best is to first test your installation.
 ## Docker
 
 Although all can be executed using `Pixi` locally, there is also a Dockerfile. 
-This is the most portable way.
+This is the easiest most portable way that we recommend.
 
 Build: `./build-docker.sh`,
 
+There is also a hosted Docker Image on https://hub.docker.com/repository/docker/map5/map5dem/general.
+
 ### Scripts
 
-These execute using the Docker Image. (We will provide a hosted Docker Image on DockerHUb/GHCR later).
+These execute using the Docker Image. 
 
 * `dem-process.sh` - generic command to process a source via its 'Justfile'
 * `dem-process-nl.sh` - process all of NL (5m and 50cm) into hillshade+contours
 * `dem-process-vaals.sh` - process all of Vaals area (NL+BE+DE) (5m and 50cm) into hillshade+contours
 * `dem-process-nlbede.sh` - process ALL OF NL+BE+DE (5m and 50cm) into hillshade+contours LONG!
 
-You may run any command using the GDAL Docker Image. 
+You may run any command using the Docker Image as it e.g. includes a full GDAL installation. 
 
 * `./run-docker.sh gdalinfo /data/dem/output/nlvaals/5m/hillshade.tif`
 * `./run-docker.sh /bin/bash` - interactive shell in Docker Container
