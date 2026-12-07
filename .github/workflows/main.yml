@@ -8,6 +8,10 @@ on:
       - "**"
     tags:
       - "v*.*.*"
+    paths-ignore:
+      - 'data/**'
+      - 'script/**'
+      - 'test/**'
   pull_request:
 
 jobs:

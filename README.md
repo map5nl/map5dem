@@ -72,7 +72,6 @@ sequence of `python` script-commands.
 * BE Wallonie (`bewallonie`): 05m - Vlaanderen (`beflanders`: 1m
 * DE NRW (`denrw`) en Niedersachsen (`deniedersachsen`) - both 1m
 
-
 ## Installation
 
 [Pixi](https://pixi.prefix.dev) is used as package and dependency manager for both Python and non-Python libraries and tools.
@@ -112,7 +111,7 @@ There is also a hosted Docker Image on https://hub.docker.com/repository/docker/
 
 ### Scripts
 
-These execute using the Docker Image and are present under [script/docker](script/docker/README.md)
+These execute using the Docker Image and are present under [script/docker](script/docker)
 
 * `process.sh` - generic command to process a source via its 'Justfile'
 * `process-nl.sh` - process all of NL (5m and 50cm) into hillshade+contours
