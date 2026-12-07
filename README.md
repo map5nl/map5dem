@@ -112,12 +112,13 @@ There is also a hosted Docker Image on https://hub.docker.com/repository/docker/
 
 ### Scripts
 
-These execute using the Docker Image. 
+These execute using the Docker Image and are present under [script/docker](script/docker/README.md)
 
-* `dem-process.sh` - generic command to process a source via its 'Justfile'
-* `dem-process-nl.sh` - process all of NL (5m and 50cm) into hillshade+contours
-* `dem-process-vaals.sh` - process all of Vaals area (NL+BE+DE) (5m and 50cm) into hillshade+contours
-* `dem-process-nlbede.sh` - process ALL OF NL+BE+DE (5m and 50cm) into hillshade+contours LONG!
+* `process.sh` - generic command to process a source via its 'Justfile'
+* `process-nl.sh` - process all of NL (5m and 50cm) into hillshade+contours
+* `process-nlvaals.sh` - process Vaals area (NL) (5m and 50cm) into hillshade+contours, USE FOR TESTING!
+* `process-vaals.sh` - process all of Vaals area (NL+BE+DE) (5m and 50cm) into hillshade+contours
+* `process-nlbede.sh` - process ALL OF NL+BE+DE (5m and 50cm) into hillshade+contours LONG!
 
 You may run any command using the Docker Image as it e.g. includes a full GDAL installation. 
 

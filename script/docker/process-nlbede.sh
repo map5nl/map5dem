@@ -5,7 +5,7 @@
 # Author: Just van den Broecke - 2022-2026
 #
 
-DEM_TOOLS_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+DOCKER_SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
 SOURCES_NL="nl-5m nl-05m"
 SOURCES_BE="bewallonie-05m bewallonie-5m beflanders-1m beflanders-05m beflanders-5m"
@@ -14,6 +14,6 @@ SOURCES_NLBEDE="nlbede-05m nlbede-5m"
 
 SOURCES="${SOURCES_NL} ${SOURCES_BE} ${SOURCES_DE} ${SOURCES_NLBEDE}"
 
-pushd "${DEM_TOOLS_DIR}"
-  ./dem-process.sh ${SOURCES}
+pushd "${DOCKER_SCRIPT_DIR}"
+  ./process.sh ${SOURCES}
 popd

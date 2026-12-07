@@ -1,8 +1,8 @@
 name: main
 
 on:
-  schedule:
-    - cron: "0 10 * * *"
+#  schedule:
+#    - cron: "0 10 * * *"
   push:
     branches:
       - "**"
@@ -20,10 +20,10 @@ jobs:
     with:
       output: image
       push: ${{ github.event_name != 'pull_request' }}
+      platforms: linux/amd64,linux/arm64
       set-meta-labels: true
       meta-tags: |
-        type=schedule
-        type=ref,event=branch
+        type=raw,value=latest
         type=ref,event=pr
         type=semver,pattern={{version}}
       meta-images: |
