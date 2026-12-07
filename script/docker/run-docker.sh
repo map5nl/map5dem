@@ -12,5 +12,5 @@ source ${DOCKER_SCRIPT_DIR}/../../env.sh
 mkdir -p ${DATA_DIR}/dem
 
 echo "START $(date) docker cmd: ${@} DATA_DIR=${DATA_DIR}"
-docker run --rm  --name map5dem -e DATA_DIR=/data -v "${DATA_DIR}:/data" -it map5/map5dem:main "${@}"
+docker run --rm  --name map5dem -e DATA_DIR=/data -v "${DATA_DIR}:/data" -it map5/map5dem:latest "${@}"
 echo "END $(date) - docker cmd: ${@}"
