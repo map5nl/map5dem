@@ -7,7 +7,6 @@ site_url = "https://dem.map5.nl/"
 repo_url = "https://github.com/map5nl/map5dem"
 edit_uri = "edit/main/docs/content"
 docs_dir = "content"
-directory_urls = true
 extra_css = [
     "assets/styles/custom.css"
 ]
