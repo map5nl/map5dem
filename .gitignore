@@ -16,3 +16,6 @@ data/dem/output/*
 .pixi
 map5dem.egg-info
 store-upload.sh
+
+docs/site
+docs/.cache
