@@ -10,6 +10,7 @@ on:
       - "v*.*.*"
     paths-ignore:
       - 'data/**'
+      - 'docs/**'
       - 'script/**'
       - 'test/**'
   pull_request:

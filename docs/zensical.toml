@@ -1,0 +1,41 @@
+[project]
+site_name = "map5dem"
+site_description = "map5dem provides components to download DEM sources and derive products from these like hillshade rasters (GeoTIFF) and contour-lines vector data"
+site_author = "The map5nl community"
+copyright = "© 2026- map5nl community"
+site_url = "https://dem.map5.nl/"
+repo_url = "https://github.com/map5nl/map5dem"
+edit_uri = "edit/main/docs/content"
+docs_dir = "content"
+directory_urls = true
+extra_css = [
+    "assets/styles/custom.css"
+]
+
+nav = [
+    { "Home" = "index.md"},
+    { "Development" = "dev.md"}
+]
+
+[project.theme]
+language = "en"
+variant = "classic"
+primary = "black"
+favicon = "assets/favicon.ico"
+logo = "assets/images/map5-icon.png"
+features = [
+  "content.action.edit",
+  "content.action.view",
+  "navigation.top",
+  "navigation.tracking.prev_next",
+  "navigation.tracking.section",
+  "navigation.indexes" 
+]
+
+[project.extra]
+homepage = "https://dem.map5.nl"
+
+alternate = [
+    { name = "English", link = "/", lang = "en" },
+    { name = "Nederlands", link = "/nl/", lang = "nl" }
+]

@@ -7,8 +7,6 @@
 # Author: Just van den Broecke - 2026
 #
 PROCESS_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-#CATALOG_DIR="${PROCESS_DIR}/../catalog"
-#
 echo "PROCESS_DIR=${PROCESS_DIR}"
 
 function usage() {
@@ -17,7 +15,6 @@ function usage() {
 
 SOURCES="${@}"
 [[ -z ${SOURCES} ]] && usage
-
 
 pushd ${PROCESS_DIR}
   for SOURCE in ${SOURCES}
