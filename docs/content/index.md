@@ -6,7 +6,7 @@ title: map5dem
 
 `map5dem` provides components to download DEM sources and derive products from these like hillshade rasters (GeoTIFF) and contour-lines vector data.
 
-As an extensible processing toolset supported by a `catalog` of DEM sources `map5dem` is meant to be generic for any DEM data worldwide.
+As an extensible processing toolset supported by a [catalog](https://github.com/map5nl/map5dem/tree/main/catalog) of DEM sources `map5dem` is meant to be generic for any DEM data worldwide.
 An example catalog and convenience scripts are provided for Dutch Height DEM terrain data (AHN DTM) plus neighbor-countries (Belgium, Germany) as
 these were the origins of `map5dem`.
 
@@ -35,23 +35,28 @@ Possibly in the future this repo may become part of Mapterhorn, like a sub-proje
 
 ## Catalog
 
-The `catalog` dir contains entities, "Sources", with their DTM file-sources and processing steps.
+The [catalog](https://github.com/map5nl/map5dem/tree/main/catalog) dir contains entities, 
+"Sources", with their DEM (mostly DTM) file-sources and processing steps.
 
-See `catalog/<area-name>/<resolution>`. A Source is mostly a country+area+resolution.
-For example: `catalog/nlvaals/5m`.
-Each has a `Justfile` which lists the process-steps needed. 
-For example [catalog/nlvaals/5m/Justfile](catalog/nlvaals/5m/Justfile).
+The naming convention for a Source-dir is: `catalog/<area-name>/<resolution>`. A Source is mostly a country+area+resolution.
+For example: [catalog/nlvaals/5m](https://github.com/map5nl/map5dem/tree/main/catalog/nlvaals/5m/).
+Each has a [Justfile](https://just.systems/) which lists the process-steps needed like a pipeline. 
+For example [catalog/nlvaals/5m/Justfile](https://github.com/map5nl/map5dem/tree/main/catalog/nlvaals/5m/Justfile).
 
-Some Sources serve as input for other Sources, mainly for resampling resolutions and combining areas. 
+Some Sources serve as input for other Sources, mainly for resampling (up/down) to other resolutions and for combining areas. 
+For example [nlbede/0m](https://github.com/map5nl/map5dem/blob/main/catalog/nlbede/5m/Justfile) will merge hillshades and DTMs already processed for 
+NL (Dutch), BE (Belgium) and DE (Germany) to create a single 5m hillshade GeoTIFF, plus contour-lines for the "Greater Dutch" bounding box.
+
+This makes `map5dem` a very flexible toolset to create hillshade files and contour-lines for (your) specific area of interest.
 
 ## Processing
 
-Under `process/` are the processing tools, mainly as Python files. 
-Many will call on GDAL commands for processing like hillshade and reprojection, "warping".
-Most `.py` files have a `main()` entry. They are called in order determined by each Justfile from a Source.
+Under [process/](https://github.com/map5nl/map5dem/tree/main/process) are the processing tools, mainly as Python files. 
+Many will call on [GDAL](https://gdal.org) commands for processing like hillshade and reprojection, "warping".
+Most `.py` files have a `main()` entry. They are called in the order determined by the Justfile of a Source (see above).
 
 Python scripts are used i.s.o. of direct GDAL commands in Shell/Bash scripts. 
-This allows for more detailed control like error-checking/handling and in particular for multiprocessing.
+This allows for more detailed control like error-checking/handling and in particular for parallel (multi-) processing.
 
 !!! example "Invoke Processing"
 
@@ -65,8 +70,10 @@ This allows for more detailed control like error-checking/handling and in partic
       just -f catalog/nlmuiden/05m/Justfile
     ```
 
-`Just`, what's in a name? ;-), is mainly a sort of `Make`. `Justfiles` as used here provide a 
-sequence of `python` script-commands.
+### Just?
+
+[Just](https://just.systems/), what's in a name? ;-), is a commandline-runner similar to `Make`. `Justfiles` as used here provide a 
+sequence of `python` script-commands. Just is used more and more in DevOps and Rust, Python, and Go projects.
 
 ## Specifics for Greater NL
 
@@ -76,7 +83,7 @@ sequence of `python` script-commands.
 * DE - Nordrhein-Westfalen: *Digitales Geländemodell - Rasterweite 1 m* - DTM versie 2022-2025 - projection: EPSG:25832 - Link: www.opengeodata.nrw.de
 * DE - Niedersachsen: *Digitales Geländemodell 1m - DGM1* - projection: EPSG:25832  - Link: www.lgln.niedersachsen.de
 
-**Resolutions**
+### Resolutions
 
 * AHN 5m en 0.5m
 * BE Wallonie (`bewallonie`): 05m - Vlaanderen (`beflanders`: 1m
@@ -85,9 +92,11 @@ sequence of `python` script-commands.
 ## Installation
 
 [Pixi](https://pixi.prefix.dev) is used as package and dependency manager for both Python and non-Python libraries and tools.
-See the [pyproject.toml](process/pyproject.toml) file. Steps:
+See the [pyproject.toml](https://github.com/map5nl/map5dem/blob/main/process/pyproject.toml) file. 
 
-* install Pixi, see: https://pixi.prefix.dev/latest/
+Installation steps:
+
+* install Pixi, see: https://pixi.prefix.dev/latest/, on Mac via Homebrew.
 * `cd process` and do:  `pixi install -e default`.
 * `pixi shell`
 
@@ -121,7 +130,7 @@ There is also a hosted Docker Image on https://hub.docker.com/repository/docker/
 
 ### Scripts
 
-These execute using the Docker Image and are present under [script/docker](script/docker)
+These execute using the Docker Image and are present under [script/docker](https://github.com/map5nl/map5dem/tree/main/script/docker)
 
 * `process.sh` - generic command to process a source via its 'Justfile'
 * `process-nl.sh` - process all of NL (5m and 50cm) into hillshade+contours

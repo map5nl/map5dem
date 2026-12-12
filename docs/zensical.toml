@@ -31,10 +31,22 @@ features = [
   "navigation.indexes" 
 ]
 
+[project.plugins.i18n]
+
+[[project.plugins.i18n.languages]]
+locale = "en"
+name = "English"
+default = true
+
+[[project.plugins.i18n.languages]]
+locale = "nl"
+name = "Nederlands"
+site_name = "map5dem"
+
+[project.plugins.i18n.languages.nav_translations]
+"Home" = "Home"
+"Development" = "Ontwikkeling"
+
+
 [project.extra]
 homepage = "https://dem.map5.nl"
-
-alternate = [
-    { name = "English", link = "/", lang = "en" },
-    { name = "Nederlands", link = "/nl/", lang = "nl" }
-]
