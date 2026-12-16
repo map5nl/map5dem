@@ -6,6 +6,10 @@ title: map5dem
 
 `map5dem` provides components to download DEM sources and derive products from these like hillshade rasters (GeoTIFF) and contour-lines vector data.
 
+![map5topo HQ screenshot](assets/images/map5topo-hq1.jpg)
+
+*[map5topo](https://map5topo.nl) HQ screenshot*
+
 As an extensible processing toolset supported by a [catalog](https://github.com/map5nl/map5dem/tree/main/catalog) of DEM sources `map5dem` is meant to be generic for any DEM data worldwide.
 An example catalog and convenience scripts are provided for Dutch Height DEM terrain data (AHN DTM) plus neighbor-countries (Belgium, Germany) as
 these were the origins of `map5dem`.
@@ -54,6 +58,10 @@ This makes `map5dem` a very flexible toolset to create hillshade files and conto
 Under [process/](https://github.com/map5nl/map5dem/tree/main/process) are the processing tools, mainly as Python files. 
 Many will call on [GDAL](https://gdal.org) commands for processing like hillshade and reprojection, "warping".
 Most `.py` files have a `main()` entry. They are called in the order determined by the Justfile of a Source (see above).
+
+![map5topo hillshade screenshot](assets/images/map5topo-hill1.jpg)
+
+*[map5topo hillshade](https://map5topo.nl) screenshot*
 
 Python scripts are used i.s.o. of direct GDAL commands in Shell/Bash scripts. 
 This allows for more detailed control like error-checking/handling and in particular for parallel (multi-) processing.

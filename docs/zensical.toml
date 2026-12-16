@@ -47,6 +47,5 @@ site_name = "map5dem"
 "Home" = "Home"
 "Development" = "Ontwikkeling"
 
-
 [project.extra]
 homepage = "https://dem.map5.nl"
