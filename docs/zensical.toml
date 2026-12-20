@@ -16,6 +16,9 @@ nav = [
     { "Development" = "dev.md"}
 ]
 
+[project.extra]
+homepage = "https://dem.map5.nl"
+
 [project.theme]
 language = "en"
 variant = "classic"
@@ -46,6 +49,3 @@ site_name = "map5dem"
 [project.plugins.i18n.languages.nav_translations]
 "Home" = "Home"
 "Development" = "Ontwikkeling"
-
-[project.extra]
-homepage = "https://dem.map5.nl"

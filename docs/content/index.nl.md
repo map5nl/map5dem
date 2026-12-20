@@ -4,7 +4,7 @@ title: map5dem
 
 # Introductie
 
-Vertalers gezocht!
+Vertalers gezocht! Gebruik voorlopig even de Engelse versie.
 
 !!! question "Vertalers gezocht!"
 
