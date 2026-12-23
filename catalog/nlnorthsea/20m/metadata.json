@@ -1,0 +1,10 @@
+{
+    "name": "Bathymetrie Nederlands deel van de Noordzee dieper dan 10 m ALAT (INSPIRE geharmoniseerd)",
+    "website": "https://www.defensie.nl/contact/dienst-der-hydrografie",
+    "license": "CC BY 4.0",
+    "producer": "Ministerie van Defensie, Koninklijke Marine, Dienst der Hydrografie",
+    "producer_short": "AHN.nl",
+    "crs": "EPSG:25831",
+    "resolution": 20.0,
+    "access_year": 2026
+}

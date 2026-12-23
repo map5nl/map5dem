@@ -1,0 +1,10 @@
+# Processing steps for this Source.
+[no-cd]
+default:
+    python download.py nlnorthsea-20m
+    python rename.py nlnorthsea-20m
+    python normalize.py nlnorthsea-20m
+    python warp.py nlnorthsea-20m nlnorthsea-20m EPSG:25831 EPSG:28992 20
+    python create_vrt.py nlnorthsea-20m
+    python merge_tiffs.py input/nlnorthsea-20m.vrt output/nlnorthsea/20m/dem.tif
+    python contours.py nlnorthsea-20m
